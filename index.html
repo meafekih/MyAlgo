@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>AlgoStudio — V0.3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          <path d="M10 6.5h4a2 2 0 0 1 2 2V14"></path>
+          <path d="m13.5 11.5 2.5 2.5 2.5-2.5"></path>
+        </svg>
+      </div>
+      <div>
+        <strong id="appTitle">AlgoStudio</strong>
+        <small id="appSubtitle">بيئة تعليمية للخوارزميات والمخططات · V0.3</small>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button id="newBtn" class="ghost" type="button">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <span id="newBtnText">مشروع جديد</span>
+      </button>
+      <button id="openBtn" class="ghost" type="button">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+        <span id="openBtnText">فتح</span>
+      </button>
+      <button id="saveBtn" class="ghost" type="button">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+        <span id="saveBtnText">حفظ</span>
+      </button>
+      <button id="downloadBtn" class="ghost" type="button">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        <span id="downloadBtnText">تصدير .algo</span>
+      </button>
+      <div class="toolbar-sep"></div>
+      <button id="langBtn" class="ghost" type="button">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>
+        <span id="langBtnText">Français</span>
+      </button>
+      <button id="themeBtn" class="ghost icon-only" type="button" aria-label="تبديل المظهر">
+        <svg id="themeIcon" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      </button>
+    </div>
+    <input type="file" id="fileInput" accept=".alg,.algo,.txt,.json" hidden>
+  </header>
+
+  <main class="app-layout">
+    <!-- مساحة العمل الرئيسية -->
+    <section class="main-stage">
+      <div class="projectline">
+        <div class="project-meta">
+          <span class="muted" id="projLabel">المشروع الحالي</span>
+          <input id="projectName" value="خوارزمية جديدة" aria-label="اسم المشروع">
+        </div>
+        <div class="status" id="status">جاهز</div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="text" id="tabText" role="tab" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+          <span id="tabTextLabel">محرر النصوص</span>
+        </button>
+        <button class="tab" data-tab="flow" id="tabFlow" role="tab" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 21 12 12 21 3 12 12 3"/></svg>
+          <span id="tabFlowLabel">المخطط الانسيابي</span>
+        </button>
+      </nav>
+
+      <!-- محرر النصوص -->
+      <div id="textPanel" class="panel editor-panel">
+        <div class="panelhead">
+          <div>
+            <b id="editorTitle">محرر الخوارزمية</b>
+            <span class="muted" id="editorSub">صياغة إنجليزية قياسية مع التحقق من الأنواع</span>
+          </div>
+          <div class="head-actions">
+            <button id="sampleBtn" class="small" type="button">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.9 5.8L20 10.7l-6.1 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9Z"/></svg>
+              <span id="sampleBtnText">مثال PGCD</span>
+            </button>
+            <button id="formatBtn" class="small" type="button">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10H3M21 6H3M21 14H3M21 18H3"/></svg>
+              <span id="formatBtnText">تنسيق الكود</span>
+            </button>
+          </div>
+        </div>
+        <div class="editorwrap">
+          <div class="lineNums" id="lineNums">1</div>
+          <div class="code-area">
+            <div class="active-line-bar hidden" id="activeLineBar"></div>
+            <textarea id="source" spellcheck="false" aria-label="محرر الخوارزمية"></textarea>
+          </div>
+        </div>
+        <div class="hint" id="editorHint">
+          يدعم: VARIABLES (NUMBER / STRING / BOOLEAN)، BEGIN/END، READ، PRINT، IF / ELSE IF / ELSE / END_IF، WHILE / END_WHILE، FOR / END_FOR.
+        </div>
+      </div>
+
+      <!-- المخطط الانسيابي الهندسي القابل للتحريك -->
+      <div id="flowPanel" class="panel flow-panel hidden">
+        <div class="panelhead">
+          <div>
+            <b id="flowTitle">المخطط الانسيابي التفاعلي</b>
+            <span class="muted" id="flowSub">اسحب العقد لتحريكها، أو انقر على عقدة للانتقال إلى سطرها في الكود</span>
+          </div>
+          <div class="head-actions">
+            <button id="exportSvgBtn" class="small" type="button">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              <span id="exportSvgText">تصدير SVG</span>
+            </button>
+            <button id="autoLayoutBtn" class="small" type="button">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              <span id="autoLayoutText">ترتيب شجري</span>
+            </button>
+            <button id="refreshFlow" class="small" type="button">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 15.5-6.36L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.36L3 16M3 21v-5h5"/></svg>
+              <span id="refreshFlowText">تحديث</span>
+            </button>
+          </div>
+        </div>
+        <div id="flowViewport" class="flow-viewport">
+          <div id="flowStage" class="flow-stage">
+            <svg id="flowLinks" class="flow-links"></svg>
+            <div id="flowNodes" class="flow-nodes"></div>
+          </div>
+        </div>
+        <div class="hint" id="flowHint">
+          الأشكال القياسية: كبسولة (بداية/نهاية) · معيّن (شرط/حلقة) · متوازي أضلاع (READ/PRINT) · مستطيل (معالجة).
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريط الجانبي للتنفيذ والمخرجات والمتغيرات والتعليمات -->
+    <aside class="sidebar">
+      <section class="panel exec-panel">
+        <div class="panelhead">
+          <div>
+            <b id="execTitle">التنفيذ والمخرجات</b>
+            <span class="muted" id="execSub">تشغيل كامل أو خطوة بخطوة مع إدخال مدمج</span>
+          </div>
+        </div>
+
+        <div class="runbar">
+          <button id="runBtn" class="primary" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            <span id="runBtnText">تنفيذ</span>
+          </button>
+          <button id="stepBtn" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 4 10 8-10 8V4ZM19 5v14"/></svg>
+            <span id="stepBtnText">خطوة</span>
+          </button>
+          <button id="resetBtn" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span id="resetBtnText">إعادة</span>
+          </button>
+        </div>
+
+        <!-- صندوق الإدخال المدمج لـ READ -->
+        <div id="readPromptBox" class="read-box hidden">
+          <div class="read-label" id="readPromptLabel">أدخل القيمة:</div>
+          <div class="read-controls">
+            <input id="readPromptInput" type="text" autocomplete="off">
+            <button id="readSubmitBtn" class="primary small" type="button">OK</button>
+            <button id="readCancelBtn" class="small" type="button">✕</button>
+          </div>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+
+        <div class="side-block">
+          <div class="subhead" id="outLabel">مخرجات البرنامج</div>
+          <pre id="output">بانتظار التنفيذ…</pre>
+        </div>
+
+        <div class="side-block">
+          <div class="subhead" id="varsLabel">المتغيرات والأنواع</div>
+          <div id="varTable" class="vars-list muted">لا توجد قيم بعد</div>
+        </div>
+      </section>
+
+      <section class="panel help-panel">
+        <div class="panelhead">
+          <b id="helpTitle">مرجع الكلمات المفتاحية</b>
+        </div>
+        <ul id="helpList" class="syntax-list">
+          <li><code>VARIABLES</code> / <code>A : NUMBER</code> (<code>STRING</code>, <code>BOOLEAN</code>)</li>
+          <li><code>BEGIN</code> ... <code>END</code></li>
+          <li><code>READ A</code> / <code>PRINT expr</code></li>
+          <li><code>A = expr</code></li>
+          <li><code>IF (cond) THEN</code> ... <code>ELSE IF</code> ... <code>ELSE</code> ... <code>END_IF</code></li>
+          <li><code>WHILE (cond) DO</code> ... <code>END_WHILE</code></li>
+          <li><code>FOR i FROM 1 TO 5</code> ... <code>END_FOR</code></li>
+        </ul>
+        <p class="muted help-note" id="helpNote">
+          ملاحظة: يدعم المفسّر العوامل المنطقية AND و OR و NOT ويتحقق تلقائياً من أنواع المتغيرات والقسمة على صفر.
+        </p>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="footerText">AlgoStudio V0.3 · يعمل محلياً عبر المتصفح دون إرسال بياناتك إلى خوادم خارجية.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
